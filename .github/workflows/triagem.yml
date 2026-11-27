@@ -12,4 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      # Comenta como "Triagem de Issues Bot" (GitHub App) quando ele estiver configurado;
+      # sem a variável TRIAGEM_APP_ID, usa o token padrão e comenta como github-actions
+      - name: Token do bot
+        id: bot
+        if: ${{ vars.TRIAGEM_APP_ID != '' }}
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.TRIAGEM_APP_ID }}
+          private-key: ${{ secrets.TRIAGEM_APP_PRIVATE_KEY }}
+
       - uses: ./
+        with:
+          token: ${{ steps.bot.outputs.token || github.token }}
