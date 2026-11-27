@@ -1,0 +1,27 @@
+name: Triagem de Issues
+description: Pede passos para reproduzir, versão e resultado esperado x obtido quando uma issue chega incompleta, e marca com um rótulo.
+author: Caio Gabriel
+branding:
+  icon: check-square
+  color: green
+
+inputs:
+  token:
+    description: Token com permissão de escrever em issues
+    default: ${{ github.token }}
+  rotulo:
+    description: Rótulo colocado nas issues incompletas
+    default: precisa-de-informacao
+  verificar:
+    description: "O que exigir, separado por vírgula: passos, versao, esperado"
+    default: passos,versao,esperado
+  ignorar-rotulos:
+    description: Issues com algum destes rótulos não são analisadas (ex. pedidos de funcionalidade)
+    default: enhancement,feature,question,documentation,duplicate
+  idioma:
+    description: "Idioma do comentário: pt ou en"
+    default: pt
+
+runs:
+  using: node24
+  main: src/index.js
