@@ -1,5 +1,7 @@
 # ✅ Triagem de Issues
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Triagem%20de%20Issues-2ea44f?logo=github)](https://github.com/marketplace/actions/triagem-de-issues) [![Testes](https://github.com/cgb102000/triagem-issues/actions/workflows/testes.yml/badge.svg)](https://github.com/cgb102000/triagem-issues/actions/workflows/testes.yml)
+
 GitHub Action que faz o primeiro filtro de QA nas issues: quando alguém abre um bug sem **passos para reproduzir**, sem **versão** ou sem **resultado esperado x obtido**, ela comenta pedindo exatamente o que falta e coloca o rótulo `precisa-de-informacao`.
 
 Quando a pessoa edita a issue e completa as informações, o rótulo sai sozinho e o comentário vira um agradecimento.
