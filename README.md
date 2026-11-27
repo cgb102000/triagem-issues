@@ -40,6 +40,31 @@ jobs:
 
 Não precisa de secret: a Action usa o token automático do próprio workflow.
 
+## Comentar com nome e avatar próprios (opcional)
+
+Por padrão, o comentário sai como **github-actions**. Para ele sair com o nome e o avatar do seu bot, crie um GitHub App e passe o token dele para a Action. Não precisa de servidor:
+
+1. Crie um GitHub App em *Settings → Developer settings → GitHub Apps*, com permissão **Issues: Read and write**, webhook desativado e o avatar que quiser.
+2. Gere uma *private key* e instale o App no repositório.
+3. No repositório, crie a variável `TRIAGEM_APP_ID` com o App ID e o secret `TRIAGEM_APP_PRIVATE_KEY` com o conteúdo do arquivo `.pem`.
+4. Gere o token do App antes da Action:
+
+```yaml
+    steps:
+      - name: Token do bot
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.TRIAGEM_APP_ID }}
+          private-key: ${{ secrets.TRIAGEM_APP_PRIVATE_KEY }}
+
+      - uses: cgb102000/triagem-issues@v1
+        with:
+          token: ${{ steps.bot.outputs.token }}
+```
+
+Este repositório usa assim: os comentários aqui saem como **triagem-de-issues-bot**.
+
 ## Opções
 
 | Entrada | Padrão | Para que serve |
